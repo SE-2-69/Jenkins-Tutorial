@@ -1,0 +1,46 @@
+# ============================================================
+# ไฟล์ที่ Jenkins ใช้ deploy (stage "Deploy" ใน Jenkinsfile)
+# ใช้ image จาก Docker Hub ไม่ build จาก source code
+# ค่าที่ Jenkins ส่งเข้ามา:
+#   DOCKERHUB_USR  ชื่อบัญชี Docker Hub (จาก credential "dockerhub")
+#   IMAGE_TAG      เลข build ของ Jenkins เช่น 7
+#   DB_PASSWORD    รหัสผ่านฐานข้อมูล (จาก credential "db-password")
+# ============================================================
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - dbdata:/var/lib/postgresql/data     # ข้อมูลอยู่ถาวรแม้ deploy ใหม่
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "app", "-d", "app"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    image: ${DOCKERHUB_USR}/jenkins-tutorial-backend:${IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://app:${DB_PASSWORD}@db:5432/app?sslmode=disable
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: ${DOCKERHUB_USR}/jenkins-tutorial-frontend:${IMAGE_TAG}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:

@@ -1,0 +1,23 @@
+# ============================================================
+# เปิด Jenkins ในเครื่อง:  docker compose -f jenkins/compose.yaml up -d --build
+# แล้วเปิด http://localhost:8080
+# ============================================================
+# ชื่อเฉพาะของ tutorial นี้ ข้อมูลจะได้ไม่ปนกับ Jenkins ตัวอื่นในเครื่อง
+name: tutorial-jenkins
+
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    # รันเป็น root เพื่อให้ใช้ docker.sock ได้ทุกเครื่อง (Windows / Mac / Linux)
+    # ใช้สำหรับเครื่องฝึกเท่านั้น บน server จริงควรตั้งสิทธิ์ให้รัดกุมกว่านี้
+    user: root
+    restart: unless-stopped
+    ports:
+      - "8080:8080"          # หน้าเว็บ Jenkins
+    volumes:
+      - jenkins_home:/var/jenkins_home              # ข้อมูล Jenkins (job, credential, ประวัติ build)
+      - /var/run/docker.sock:/var/run/docker.sock   # ให้ Jenkins สั่ง Docker ของเครื่องเรา
+
+volumes:
+  jenkins_home:

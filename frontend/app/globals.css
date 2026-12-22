@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #1f2328; }
+.container { max-width: 560px; margin: 48px auto; padding: 0 16px; }
+h1 { margin: 0; }
+.sub { margin: 4px 0 24px; color: #656d76; }
+.add { display: flex; gap: 8px; margin-bottom: 20px; }
+.add input { flex: 1; padding: 10px 12px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 16px; }
+.add button { padding: 10px 18px; border: 0; border-radius: 6px; background: #1f6feb; color: #fff; font-size: 16px; cursor: pointer; }
+.items { list-style: none; padding: 0; margin: 0; }
+.items li { display: flex; justify-content: space-between; padding: 12px 14px; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; margin-bottom: 8px; }
+.items small, .muted { color: #656d76; }
+.error { color: #cf222e; }
