@@ -2,8 +2,6 @@
 
 GitHub เก็บโค้ด ส่วน Docker Hub เก็บ image ขั้นนี้จะลอง push โค้ด แล้วสร้าง token ให้ Jenkins ใช้เข้าทั้งสองที่
 
-> ภาพหน้าเว็บ GitHub และ Docker Hub ในหน้านี้เป็นภาพวาดจำลอง หน้าจริงอาจจัดวางต่างออกไป แต่ชื่อช่องตรงกับเอกสารของทั้งสองเว็บ
-
 ## 2.1 ลอง push ขึ้น GitHub
 
 ![git add, git commit, git push ส่งโค้ดไป GitHub แล้ว Jenkins มาตรวจ](images/github-flow.svg)
@@ -25,17 +23,36 @@ git push
 
 ## 2.2 สร้าง token ของ GitHub
 
-**ข้ามได้ถ้า repository เป็น Public** ถ้าเป็น Private Jenkins ต้องมี token จึงจะดึงโค้ดได้
+Repo ของเราเป็น Private Jenkins จึงต้องมี token ถึงจะดึงโค้ดได้
 
 1. ใน GitHub กดรูปโปรไฟล์ > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**
-2. กรอกตามภาพ แล้วกด **Generate token**
-3. คัดลอก token เก็บไว้ชั่วคราว จะใช้ในขั้นที่ 3
+2. กรอกครึ่งบนของฟอร์ม
 
-![ภาพจำลองหน้าสร้าง fine-grained token ของ GitHub](images/github-token.svg)
+   ![ครึ่งบนของฟอร์มสร้าง token: ชื่อ, Resource owner และวันหมดอายุ](images/github-token-1.png)
 
-ให้สิทธิ์แค่ **Contents: Read-only** เพราะ Jenkins แค่ดึงโค้ด ไม่ต้องแก้
+   | เลข | ช่อง | ค่า |
+   | --- | --- | --- |
+   | 1 | Token name | `jenkins-tutorial` |
+   | 2 | Resource owner | บัญชีของตัวเอง |
+   | 3 | Expiration | 30 days |
 
-ที่ **Resource owner** เลือกบัญชีของตัวเอง
+3. เลื่อนลงมากรอกครึ่งล่าง
+
+   ![ครึ่งล่างของฟอร์มสร้าง token: Repository access และ Permissions](images/github-token-2.png)
+
+   | เลข | ทำอะไร |
+   | --- | --- |
+   | 4 | เลือก **Only select repositories** |
+   | 5 | กด **Select repositories** แล้วเลือก `Jenkins-Tutorial` ของตัวเอง |
+   | 6 | กด **Add permissions** แล้วติ๊ก **Contents** |
+   | 7 | ตรวจว่า Contents เป็น **Read-only** |
+   | 8 | กด **Generate token** |
+
+   **Metadata** ถูกเพิ่มให้เอง ไม่ต้องแก้
+
+4. คัดลอก token เก็บไว้ชั่วคราว จะใช้ในขั้นที่ 3
+
+ให้สิทธิ์แค่ Read-only เพราะ Jenkins แค่ดึงโค้ด ไม่ต้องแก้
 
 ## 2.3 สร้าง repository บน Docker Hub
 
@@ -43,6 +60,9 @@ git push
 2. สร้าง 2 repository ชื่อต้องตรงกับใน [Jenkinsfile](../Jenkinsfile):
    - `jenkins-tutorial-backend`
    - `jenkins-tutorial-frontend`
+3. เลือก **Public** ทั้งสองอัน เพราะ Docker Hub แบบฟรีมี private repository ได้แค่ 1 อัน
+
+> ใช้ Public ได้เฉพาะตอนฝึก เพราะโค้ดนี้เป็นตัวอย่าง โปรเจกต์จริงต้องเก็บ image แบบ Private ดูวิธีใน[ขั้นที่ 6](6-real-project.md)
 
 ชื่อ image เต็มจะเป็นแบบนี้:
 
@@ -58,6 +78,8 @@ your-username/jenkins-tutorial-backend:7
 3. คัดลอก token ทันที เพราะ Docker แสดงให้เห็นครั้งเดียว
 
 ![ภาพจำลองหน้าสร้าง token ของ Docker Hub](images/dockerhub-token.svg)
+
+> ภาพนี้เป็นภาพวาดจำลอง หน้าจริงอาจจัดวางต่างออกไป แต่ชื่อช่องตรงกับเอกสารของ Docker
 
 ต้องเลือก **Repo Read & Write** ถ้าเลือกแบบ read-only stage Push จะไม่ผ่าน
 

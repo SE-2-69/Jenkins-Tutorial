@@ -22,6 +22,7 @@ Tutorial นี้พาทำ CI/CD ตั้งแต่ต้นจนจบ�
 3. [ติดตั้ง Jenkins](docs/3-jenkins-setup.md)
 4. [สร้างและรัน pipeline](docs/4-pipeline.md)
 5. [ฝึกแก้โค้ดแล้วให้ Jenkins deploy](docs/5-practice.md)
+6. [นำไปใช้กับโปรเจกต์จริง](docs/6-real-project.md)
 
 ติดปัญหาตรงไหน ดูที่ [ปัญหาที่พบบ่อย](docs/troubleshooting.md)
 

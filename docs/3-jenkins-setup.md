@@ -53,7 +53,7 @@ Jenkinsfile อ้างถึงรหัสผ่านด้วย **ID** ไ
 | ID | ชนิด | Username | Password / Secret |
 | --- | --- | --- | --- |
 | `dockerhub` | Username with password | ชื่อบัญชี Docker Hub | token จากข้อ 2.4 |
-| `github` (เฉพาะ repository แบบ Private) | Username with password | ชื่อบัญชี GitHub | token จากข้อ 2.2 |
+| `github` | Username with password | ชื่อบัญชี GitHub | token จากข้อ 2.2 |
 | `db-password` | Secret text | ไม่มี | รหัสผ่านฐานข้อมูลที่ตั้งเอง |
 
 ทำซ้ำทีละรายการ:

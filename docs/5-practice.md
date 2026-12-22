@@ -82,3 +82,5 @@ docker compose -f jenkins/compose.yaml down
 - ใช้ GitHub webhook แทน `pollSCM` เพื่อให้ build เริ่มทันทีที่ push (Jenkins ต้องมี URL ที่ GitHub เข้าถึงได้)
 - ใช้ Multibranch Pipeline เพื่อ test ทุก branch และ pull request
 - deploy ไป server จริงแทนเครื่องตัวเอง
+
+ถัดไป: [6. นำไปใช้กับโปรเจกต์จริง](6-real-project.md)

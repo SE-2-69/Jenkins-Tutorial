@@ -32,7 +32,7 @@ Pipeline คือลำดับงานที่ Jenkins ทำ เขีย�
    | Definition | **Pipeline script from SCM** |
    | SCM | **Git** |
    | Repository URL | URL ของ repo **ตัวเอง** เช่น `https://github.com/<username>/Jenkins-Tutorial.git` |
-   | Credentials | เลือก `github` ที่สร้างไว้ (ถ้าเป็น Public เลือก **- none -**) |
+   | Credentials | เลือก `github` ที่สร้างไว้ |
    | Branch Specifier | `*/main` (ค่าเริ่มต้นคือ `*/master` **ต้องแก้**) |
    | Script Path | `Jenkinsfile` |
 

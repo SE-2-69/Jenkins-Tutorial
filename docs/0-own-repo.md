@@ -7,15 +7,21 @@ Repo ของรายวิชาเป็นต้นฉบับ นัก�
 ## 0.1 สร้าง repo จาก template
 
 1. Login GitHub แล้วเปิด <https://github.com/SE-2-69/Jenkins-Tutorial>
-2. กด **Use this template** (อยู่เหนือรายการไฟล์) > **Create a new repository**
-3. กรอกตามภาพ แล้วกดปุ่มสร้าง repository
+2. กด **Use this template** > **Create a new repository**
 
-![ภาพจำลองหน้าสร้าง repository จาก template](images/github-template.svg)
+   ![กด Use this template แล้วเลือก Create a new repository](images/github-use-template.png)
 
-> ภาพนี้เป็นภาพวาดจำลอง หน้าจริงอาจจัดวางหรือใช้ข้อความบนปุ่มต่างออกไปเล็กน้อย
+3. กรอกตามเลขในภาพ แล้วกด **Create repository**
 
-- **Owner** ต้องเป็นบัญชีของตัวเอง ไม่ใช่ `SE-2-69`
-- เลือก **Public** จะง่ายกว่า ถ้าเลือก **Private** ต้องสร้าง token ของ GitHub เพิ่มในข้อ 2.2
+   ![หน้า Create a new repository บน GitHub](images/github-new-repo.png)
+
+   | เลข | ช่อง | ค่า |
+   | --- | --- | --- |
+   | 1 | Owner | บัญชีของตัวเอง ไม่ใช่ `SE-2-69` |
+   | 2 | Repository name | `Jenkins-Tutorial` |
+   | 3 | Choose visibility | **Private** เพราะโปรเจกต์จริงเป็น Private จะได้ฝึกให้ Jenkins เข้า repo ด้วย token |
+
+   **Include all branches** ปล่อยเป็น Off ตามเดิม
 
 ถ้าเปิดลิงก์แล้วเจอหน้า 404 แปลว่าบัญชีนี้ยังไม่มีสิทธิ์เข้า repo ของรายวิชา ให้แจ้งผู้สอน
 
@@ -49,7 +55,7 @@ git remote set-url origin https://github.com/<username>/Jenkins-Tutorial.git
 
 | สิ่งที่ใช้ | ต้องเป็นของใคร | ใช้ในขั้นที่ |
 | --- | --- | --- |
-| GitHub repository | ของตัวเอง | 0 |
+| GitHub repository และ token | ของตัวเอง | 0 และ 2 |
 | Docker Hub repository และ token | ของตัวเอง | 2 |
 | Jenkins | รันในเครื่องตัวเอง | 3 |
 | Repository URL ใน Jenkins | URL ของ repo ตัวเอง | 4 |
